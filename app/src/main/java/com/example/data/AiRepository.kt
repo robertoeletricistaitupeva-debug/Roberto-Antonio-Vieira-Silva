@@ -947,6 +947,9 @@ class FirebaseAiChartRepository : AiRepository {
                 "A resposta da IA foi interrompida antes de concluir (${rawMsg.ifBlank { "ResponseStopped" }})."
             else -> {
                 when {
+                    rawMsg.contains("Default FirebaseApp is not initialized", ignoreCase = true) ||
+                        rawMsg.contains("FirebaseApp.initializeApp", ignoreCase = true) ->
+                        "Firebase não inicializado neste APK: o arquivo google-services.json do projeto Firebase faltou na hora de gerar o APK. Adicione o google-services.json na pasta app/ e gere o APK novamente."
                     rawMsg.contains("403") ||
                         rawMsg.contains("AppCheck", ignoreCase = true) ||
                         rawMsg.contains("App Check", ignoreCase = true) ||
