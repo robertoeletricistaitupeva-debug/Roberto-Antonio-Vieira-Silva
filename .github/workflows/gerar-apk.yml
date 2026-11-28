@@ -1,4 +1,3 @@
-
 name: Gerar APK Trad do Futuro
 
 on:
@@ -27,7 +26,7 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Aceitar licenças do Android
+      - name: Aceitar licenças Android
         run: yes | sdkmanager --licenses
 
       - name: Configurar Gradle
@@ -37,7 +36,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Gerar APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+        run: ./gradlew assembleDebug
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
@@ -46,3 +45,4 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+          
